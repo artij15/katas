@@ -1,15 +1,8 @@
-
-def myFunc(e):
-  return e['quantity']
-
-
 def order_veg(veg_list):
-    veg_list.sort(key=myFunc)
-    #veg_list.sorted(veg_list,key=myFunc)
-    return veg_list
+    def get_quantity(veg):
+        return veg['quantity']
 
-
-
+    return sorted(veg_list, key=get_quantity)
 
 print(order_veg([
   {"name": "Parsnip", "type": "root", "quantity": 4},
@@ -17,5 +10,5 @@ print(order_veg([
   {"name": "Carrot", "type": "root", "quantity": 5},
   {"name": "Onion", "type": "bulb", "quantity": 3},
   {"name": "Chard", "type": "leaf", "quantity": 3},
-  {"name": "Runner beans", "type": "legume", "quantity": 8
-}]))
+  {"name": "Runner beans", "type": "legume", "quantity": 8}
+]))
